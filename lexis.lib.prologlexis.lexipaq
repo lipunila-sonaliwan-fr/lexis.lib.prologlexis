@@ -1,0 +1,19 @@
+# CC BY-NC-SA 4.0 - jean-marc "jihem" quere 2026 : fichier proposé par lexipaq
+nom           = lexis.lib.prologlexis
+version       = 1.0.0
+auteur        = jean-marc "jihem" quere
+description   = prolog : un interpréteur Prolog pour Lexis+
+licence       = CC BY-NC-SA 4.0
+web           = https://github.com/lipunila-sonaliwan-fr/lexis.lib.prologlexis
+
+# Version de Lexis+ requise
+lexis         = >= 2.2.6
+
+# Bibliothèques copiées dans lib/ du projet
+bibliotheques = prolog/distribution/lib/prolog.lxb, prolog/distribution/lib/prolog.png
+
+# Paquets intégrés à Lexis+ utilisés (pour information)
+integres      = fichier, systeme
+
+# Paquets requis (nom et version minimale)
+# aucun
