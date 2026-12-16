@@ -1,0 +1,142 @@
+prolog pour Lexis+ 1.0
+
+=== 1. Famille : faits, règles, récursion =======================
+?- grand_parent(arthur, P).
+P = denise ;
+P = emile ;
+P = fanny.
+?- frere_ou_soeur(denise, X).
+X = emile ;
+false.
+?- cousin(denise, C).
+C = fanny ;
+C = fanny ;
+false.
+?- descendants(arthur, L).
+L = [bernard,claire,denise,emile,fanny,gaston,hugo].
+?- generation(arthur, hugo, N).
+N = 3 ;
+false.
+  berthe est la mère de bernard
+  berthe est la mère de claire
+  claire est la mère de fanny
+  denise est la mère de gaston
+  fanny est la mère de hugo
+
+=== 2. Listes ===================================================
+?- append(X, Y, [a, b]).
+X = [], Y = [a,b] ;
+X = [a], Y = [b] ;
+X = [a,b], Y = [] ;
+false.
+?- tri_rapide([5, 3, 8, 1, 9, 2], T), msort([b, a, c, a], M), sort([b, a, c, a], S).
+T = [1,2,3,5,8,9], M = [a,a,b,c], S = [a,b,c].
+?- maplist(carre, [1, 2, 3, 4], C), include(pair, C, P), sum_list(C, S), max_list(C, Max).
+C = [1,4,9,16], P = [4,16], S = 30, Max = 16 ;
+false.
+?- compresser([a, a, b, c, c, c, a], R), rotation([1, 2, 3, 4, 5], 2, Rot).
+R = [a,b,c,a], Rot = [3,4,5,1,2].
+?- aggregate_all(count, permutation([a, b, c, d], _), N).
+N = 24.
+?- length(L, 3), L = [x|_], last(L, fin), nth1(2, L, milieu).
+L = [x,milieu,fin].
+
+=== 3. Arithmétique =============================================
+?- factorielle(20, F).
+F = 2432902008176640000.
+?- fib(80, F).
+F = 23416728348467685.
+?- premiers(60, L).
+L = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59].
+?- pgcd(1071, 462, G), X is 2 ** 0.5, Y is 7 / 2, Z is 7 // 2, W is -7 mod 3.
+G = 21, X = 1.4142135623730951, Y = 3.5, Z = 3, W = 2.
+?- collatz(27, L), length(L, N), max_list(L, Max).
+L = [27,82,41,124,62,31,94,47,142,71,214,107,322,161,484,242,121,364,182,91,274,137,412,206,103,310,155,466,233,700,350,175,526,263,790,395,1186,593,1780,890,445,1336,668,334,167,502,251,754,377,1132,566,283,850,425,1276,638,319,958,479,1438,719,2158,1079,3238,1619,4858,2429,7288,3644,1822,911,2734,1367,4102,2051,6154,3077,9232,4616,2308,1154,577,1732,866,433,1300,650,325,976,488,244,122,61,184,92,46,23,70,35,106,53,160,80,40,20,10,5,16,8,4,2,1], N = 112, Max = 9232.
+?- format("~a ~t~20|~d~n~a ~t~20|~2f~n", [entier, 42, flottant, 3.14159]).
+entier              42
+flottant            3.14
+true.
+
+=== 4. Énigmes ==================================================
+?- reines(8, Qs).
+Qs = [4,2,7,3,6,8,5,1] ;
+Qs = [5,2,4,7,3,8,6,1] ;
+Qs = [3,5,2,8,6,4,7,1] ;
+Qs = [3,6,4,2,8,5,7,1] ;
+Qs = [5,7,1,3,8,6,4,2] ;
+Qs = [4,6,8,3,1,7,5,2] ;
+?- aggregate_all(count, reines(6, _), N).
+N = 4.
+?- hanoi(3, gauche, droite, milieu).
+  disque 1 : gauche -> droite
+  disque 2 : gauche -> milieu
+  disque 1 : droite -> milieu
+  disque 3 : gauche -> droite
+  disque 1 : milieu -> gauche
+  disque 2 : milieu -> droite
+  disque 1 : gauche -> droite
+true.
+?- zebre(Zebre, Eau).
+Zebre = japonais, Eau = norvegien ;
+false.
+  (énigme du zèbre résolue en 5.56 s)
+?- send_more_money(L).
+L = [9,5,6,7,1,0,8,2] ;
+false.
+
+=== 5. Grammaires (DCG) =========================================
+?- calculer('2 + 3 * (4 - 1) / 2', V).
+V = 6.5.
+?- phrase(phrase_fr(Arbre), [les, chats, mangent, la, souris]).
+Arbre = ph(gn(d(les),n(chats)),gv(v(mangent),gn(d(la),n(souris)))) ;
+false.
+?- phrase(phrase_fr(A), [le, chats, dort]).
+false.
+?- findall(P, phrase(phrase_fr(_), P), L), length(L, N).
+L = [[le,chat,mange],[le,chat,dort],[le,chat,mange,le,chat],[le,chat,mange,la,souris],[le,chat,mange,les,chats],[le,chat,mange,les,souris],[le,chat,dort,le,chat],[le,chat,dort,la,souris],[le,chat,dort,les,chats],[le,chat,dort,les,souris],[la,souris,mange],[la,souris,dort],[la,souris,mange,le,chat],[la,souris,mange,la,souris],[la,souris,mange,les,chats],[la,souris,mange,les,souris],[la,souris,dort,le,chat],[la,souris,dort,la,souris],[la,souris,dort,les,chats],[la,souris,dort,les,souris],[les,chats,mangent],[les,chats,mangent,le,chat],[les,chats,mangent,la,souris],[les,chats,mangent,les,chats],[les,chats,mangent,les,souris],[les,souris,mangent],[les,souris,mangent,le,chat],[les,souris,mangent,la,souris],[les,souris,mangent,les,chats],[les,souris,mangent,les,souris]], N = 30.
+
+=== 6. Exceptions et erreurs ISO ================================
+?- catch(X is 1 / 0, error(E, _), true).
+E = evaluation_error(zero_divisor).
+?- catch(atom_length(X, L), error(E, _), true).
+E = instantiation_error.
+?- catch(throw(mon_erreur(42)), mon_erreur(C), format("attrapée : ~w~n", [C])).
+attrapée : 42
+C = 42.
+?- X is foo + 1.
+Erreur : arithmétique : foo/0 n'est pas une fonction évaluable (dans (is)/2)
+?- inconnu(1).
+Erreur : procédure inconnue : inconnu/1
+
+=== 7. Base dynamique ===========================================
+?- assertz(stock(pommes, 12)), assertz(stock(poires, 5)), asserta(stock(kiwis, 30)).
+true.
+?- stock(F, N), N > 10.
+F = kiwis, N = 30 ;
+F = pommes, N = 12 ;
+false.
+?- retract(stock(poires, N)), N1 is N + 10, assertz(stock(poires, N1)), findall(F-N2, stock(F, N2), L).
+N = 5, N1 = 15, L = [kiwis-30,pommes-12,poires-15] ;
+false.
+?- retractall(stock(_, _)), findall(F, stock(F, _), L).
+L = [].
+
+=== 8. Système expert, alimenté depuis Lexis+ ===================
+  animal identifié : girafe
+
+=== 9. Interface Lexis+ =========================================
+  trié : 1 2 5 9  somme : 17
+  multiple de 7 : 7
+  multiple de 7 : 14
+  multiple de 7 : 21
+  prouver(member(b, [a,b])) : vrai
+  sortie capturée : un deux trois 
+  clauses de pgcd/3 :
+pgcd(A, 0, A) :-
+    !.
+pgcd(A, B, C) :-
+    D is A mod B,
+    pgcd(B, D, C).
+
+
+  inférences au total : 55984

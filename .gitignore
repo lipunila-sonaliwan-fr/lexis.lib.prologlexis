@@ -1,0 +1,5 @@
+.DS_Store
+/exemples/prodige/distribution
+exemples/dialog/.wdlexis/atelier.json
+prolog/.wdlexis/atelier.json
+tests/.wdlexis/atelier.json

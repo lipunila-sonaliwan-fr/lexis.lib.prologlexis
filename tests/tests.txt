@@ -1,0 +1,206 @@
+% CC BY-NC-SA 4.0 - jean-marc "jihem" quere 2026
+% requête / réponse attendue (première solution, comme l'interprète interactif)
+X = f(Y), Y = a	X = f(a), Y = a
+f(X, b) = f(a, Y)	X = a, Y = b
+f(a) = g(a)	false
+X \= a	false
+a \= b	true
+X == Y	false
+f(X) == f(X)	true
+compare(O, 1, a)	O = (<)
+compare(O, f(a), a)	O = (>)
+compare(O, 1.0, 1)	O = (<)
+msort([b, 1, a, 2.0, f(x), Z], L)	L = [Z,1,2.0,a,b,f(x)]
+sort([c, a, b, a], L)	L = [a,b,c]
+sort(0, @>=, [1, 2, 3, 2], L)	L = [3,2,2,1]
+keysort([b-1, a-2, b-0, a-1], L)	L = [a-2,a-1,b-1,b-0]
+predsort([O, A, B]>>compare(O, A, B), [c, a], L)	error
+X is 7 mod -2	X = -1
+X is -7 // 2	X = -3
+X is -7 rem 2	X = -1
+X is -7 div 2	X = -4
+X is 2 ** 0.5	X = 1.4142135623730951
+X is 2 ^ 100	error
+X is 10 / 4	X = 2.5
+X is 10 / 5	X = 2
+X is max(1, 2.0)	X = 2.0
+X is truncate(-3.7)	X = -3
+X is round(2.5)	X = 3
+X is ceiling(2.1)	X = 3
+X is 5 /\ 3	X = 1
+X is 5 \/ 3	X = 7
+X is 5 xor 3	X = 6
+X is \ 5	X = -6
+X is 1 << 10	X = 1024
+X is -16 >> 2	X = -4
+X is msb(1000)	X = 9
+X is gcd(12, 18)	X = 6
+X is abs(-3)	X = 3
+X is sign(-2.5)	X = -1.0
+X is cot(1.0) - 1 / tan(1.0)	X = 0.0
+X is 1 / 0	error(evaluation_error(zero_divisor),context(system:(/)/2,_))
+X is foo	error
+X is pi	X = 3.141592653589793
+X is e ** 2 - exp(2)	X = -8.881784197001252e-16
+X is float(1) + 1	X = 2.0
+X is 3.0	X = 3.0
+X is 1.0e10	X = 10000000000.0
+X is 0'a	X = 97
+X = 0'\n	X = 10
+X = 0x1F	X = 31
+X = 0b101	X = 5
+X = 0o17	X = 15
+X = 'hello world'	X = 'hello world'
+X = "ab"	X = [97,98]
+atom_codes(X, [0'h, 0'i])	X = hi
+atom_chars(abc, L)	L = [a,b,c]
+atom_length('', N)	N = 0
+atom_length(123, N)	N = 3
+char_code(C, 65)	C = 'A'
+number_codes(N, " 42")	N = 42
+atom_number('3.14', N)	N = 3.14
+atom_number(foo, N)	false
+number_codes(X, "foo")	error
+upcase_atom('éte', X)	X = 'ÉTE'
+atom_concat(abc, def, X)	X = abcdef
+atom_concat(X, def, abcdef)	X = abc
+sub_atom(abcde, 1, 3, A, S)	A = 1, S = bcd
+sub_atom(abcab, B, _, _, ab)	B = 0
+atomic_list_concat([a, 1, b], '-', X)	X = 'a-1-b'
+atomic_list_concat(L, ',', 'a,b,c')	L = [a,b,c]
+atomic_list_concat([x, y], X)	X = xy
+term_to_atom(f(x, 'A', "s"), A)	A = 'f(x,\'A\',[115])'
+term_to_atom(T, 'g(X, Y, X)')	T = g(_A,_B,_A)
+split_string("a b  c", " ", "", L)	L = [a,b,'',c]
+functor(f(a, b), N, A)	N = f, A = 2
+functor(T, g, 2)	T = g(_A,_B)
+functor(T, a, 0)	T = a
+arg(2, f(a, b, c), X)	X = b
+arg(N, f(a, b), b)	N = 2
+f(a, b) =.. L	L = [f,a,b]
+T =.. [g, 1]	T = g(1)
+copy_term(f(X, Y, X), C)	C = f(_A,_B,_A)
+term_variables(f(X, g(Y, X), Z), L)	L = [X,Y,Z]
+length([a, b, c], N)	N = 3
+length(L, 2)	L = [_A,_B]
+length([a|T], 3)	T = [_A,_B]
+append(X, [c], [a, b, c])	X = [a,b]
+append([[1], [2, 3], []], L)	L = [1,2,3]
+member(X, [a, b]), X \== a	X = b
+memberchk(b, [a, b, c])	true
+reverse([1, 2, 3], R)	R = [3,2,1]
+nth0(1, [a, b, c], X)	X = b
+nth1(I, [a, b, c], c)	I = 3
+last([1, 2, 3], X)	X = 3
+select(b, [a, b, c], R)	R = [a,c]
+selectchk(X, [1, 2], R)	X = 1, R = [2]
+exclude([X]>>(X > 1), [1, 2], L)	error
+include(integer, [a, 1, b, 2], L)	L = [1,2]
+partition(atom, [a, 1, b], I, E)	I = [a,b], E = [1]
+maplist(succ, [1, 2, 3], L)	L = [2,3,4]
+foldl(plus, [1, 2, 3], 0, S)	S = 6
+sum_list([1, 2.5], S)	S = 3.5
+max_list([3, 1, 4], M)	M = 4
+min_member(M, [c, a, b])	M = a
+numlist(1, 5, L)	L = [1,2,3,4,5]
+list_to_set([a, b, a, c, b], S)	S = [a,b,c]
+subtract([1, 2, 3], [2], L)	L = [1,3]
+intersection([1, 2, 3], [3, 1], L)	L = [1,3]
+union([1, 2], [2, 3], L)	L = [1,2,3]
+delete([a, b, a, c], a, L)	L = [b,c]
+flatten([1, [2, [3, 4]], [], 5], F)	F = [1,2,3,4,5]
+permutation([1, 2, 3], P), P = [3|_]	P = [3,1,2]
+pairs_keys_values(P, [a, b], [1, 2])	P = [a-1,b-2]
+findall(X, member(X, [1, 2, 3]), L)	L = [1,2,3]
+findall(X, fail, L)	L = []
+bagof(X, member(X, []), L)	false
+setof(X, member(X, [c, a, b, a]), L)	L = [a,b,c]
+setof(K-V, member(K-V, [b-1, a-2]), L)	L = [a-2,b-1]
+aggregate_all(count, member(_, [a, b]), N)	N = 2
+aggregate_all(sum(X), member(X, [1, 2, 3]), S)	S = 6
+aggregate_all(max(X), member(X, [1, 5, 3]), M)	M = 5
+aggregate_all(bag(X), member(X, [b, a]), L)	L = [b,a]
+forall(member(X, [1, 2]), X > 0)	true
+forall(member(X, [1, -2]), X > 0)	false
+\+ fail	true
+not(true)	false
+(true ; X = 1)	true
+(fail ; X = 1)	X = 1
+(member(X, [1, 2, 3]), X > 1 -> true ; X = 0)	X = 2
+(fail -> X = 1 ; X = 2)	X = 2
+(member(X, [1, 2]) *-> true ; X = 0)	X = 1
+once(member(X, [a, b]))	X = a
+ignore(fail)	true
+call(format, "~w~n", [x])	true
+G = member(X, [a]), call(G)	G = member(a,[a]), X = a
+call(;, fail, true)	true
+catch(throw(mon_erreur), E, true)	E = mon_erreur
+catch(atom_length(X, _), error(Err, _), true)	Err = instantiation_error
+catch(atom_length(f(x), _), error(Err, _), true)	Err = type_error(atomic,f(x))
+catch(foo_bar, error(Err, _), true)	Err = existence_error(procedure,foo_bar/0)
+catch(succ(X, 0), _, true)	false
+catch((X = 1, throw(t(X))), t(Y), true)	Y = 1
+between(1, 3, X), X > 1	X = 2
+between(1, inf, X), X > 4	X = 5
+succ(X, 4)	X = 3
+plus(2, X, 5)	X = 3
+X = f(_), ground(X)	false
+callable(foo)	true
+is_list([a|_])	false
+atom([])	true
+atomic("ab")	false
+number(1.0)	true
+integer(1.0)	false
+X = "a", is_list(X)	X = [97]
+assert(compteur(0)), retract(compteur(C)), C1 is C + 1, assert(compteur(C1)), compteur(V)	C = 0, C1 = 1, V = 1
+assertz(ff(1)), assertz(ff(2)), asserta(ff(0)), findall(X, ff(X), L)	L = [0,1,2]
+assertz(gg(1)), assertz(gg(2)), retractall(gg(_)), findall(X, gg(X), L)	L = []
+assertz(hh(1)), assertz(hh(2)), (hh(X), assertz(hh(3)), fail ; findall(Y, hh(Y), L))	L = [1,2,3,3]
+assertz((dbl(X, Y) :- Y is X * 2)), dbl(4, R)	R = 8
+assertz(kk(a)), clause(kk(X), B)	X = a, B = true
+assertz(atom_length(a, 1))	error
+X = point(1, 2), setarg(1, X, 9)	X = point(9,2)
+numbervars(f(X, Y), 0, E), print(f(X, Y)), nl	X = A, Y = B, E = 2
+format("~a|~t~w~10||~n", [abc, right])	true
+format("~d ~2d ~D~n", [42, 1234, 1234567])	true
+format("~e ~4f ~g~n", [1.5, 2.0, 3.25])	true
+format(atom(A), "~w-~w", [a, b])	A = 'a-b'
+format("~s et ~c~n", [[104, 105], 65])	true
+format("~p ~q~n", ['A b', 'A b'])	true
+format("~*c~n", [3, 0'x])	true
+format("~8|~w~n", [x])	true
+format("~a~n", f(x))	error
+writeq(['A', 'b', "c", 1.0, -(1), - 1, 1 - -1, a= \+b, f(-), (a :- b, c), [a|b], {x, y}, 'hello'(world), -(-(1)), 2 - (3 - 4), (2 - 3) - 4, 2 ** -1, -(a), \+ (a, b), f((a, b)), (a ; b -> c), 'x\ny']), nl	true
+write_canonical([a, 'B', f(X, Y, X)]), nl	true
+print_message(error, format("x", []))	true
+unify_with_occurs_check(X, f(X))	false
+X = (a === b), X =.. L	X = (a===b), L = [===,a,b]
+writeq(a ^^ b ^^ c), nl	true
+X = (a :- b), X = (H :- B)	X = (a:-b), H = a, B = b
+X = [a|[b|[]]]	X = [a,b]
+X = '[]'	X = []
+X = {}	X = {}
+X = '{}'(a)	X = {a}
+X = - (1)	X = -(1)
+X = -(-(1))	X = - -(1)
+X = 1 - (-1)	X = 1- -1
+X = a- (-1)	X = a- -1
+X = (- a)	X = -a
+X = [-]	X = [-]
+X = f(;, '|', '||')	X = f(;,'|','||')
+atom_to_term('foo(X, Y, X)', T, B)	T = foo(_A,_B,_A), B = ['X'=_A,'Y'=_B]
+read(X)	X = end_of_file
+phrase(("ab", [X]), "abc")	X = 99
+tab(3), write(x), nl	true
+\+ \+ (statistics(inferences, I), integer(I), I > 0)	true
+string_concat(abc, X, abcdef)	X = def
+sub_string(hello, 0, 2, _, S)	S = he
+number_string(N, " 12 ")	N = 12
+term_string(T, 'f(x)')	T = f(x)
+char_type(a, alpha)	true
+char_type(X, to_lower(a))	error
+code_type(0'A, upper(L))	L = 97
+atom_chars(X, ['4', '2']), atom(X)	X = '42'
+sort(0, @<, [f(2), f(1)], L)	L = [f(1),f(2)]
+length(L, N), N >= 2	L = [_A,_B], N = 2
+tab(-1)	true
